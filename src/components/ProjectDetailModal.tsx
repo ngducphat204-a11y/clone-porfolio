@@ -33,15 +33,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   return (
     <div
       id="project-detail-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-xl overflow-y-auto ${
+        isDark ? 'bg-black/85' : 'bg-stone-900/60'
+      }`}
       onClick={onClose}
     >
       <div
         id="project-detail-card"
-        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 sm:p-8 transition-all my-auto shadow-2xl ${
+        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2.2rem] border p-6 sm:p-9 transition-all my-auto ${
           isDark
-            ? 'bg-[#0d1315] border-[#0f766e]/60 text-[#F5F7F7] shadow-[0_0_40px_rgba(15,118,110,0.3)]'
-            : 'bg-white border-slate-200 text-slate-900 shadow-xl'
+            ? 'border-white/12 bg-[linear-gradient(180deg,rgba(18,28,32,0.95),rgba(10,16,19,0.98))] shadow-[0_24px_80px_rgba(0,0,0,0.6)] text-white'
+            : 'border-stone-200 bg-white shadow-2xl text-stone-900'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -49,44 +51,62 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         <button
           id="close-project-modal"
           onClick={onClose}
-          className={`absolute top-5 right-5 p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+          className={`absolute top-6 right-6 p-2.5 rounded-full border transition-all cursor-pointer ${
             isDark
-              ? 'border-[#0f766e]/40 bg-[#0a0e10] text-[#94A3A3] hover:text-[#2dd4bf] hover:border-[#2dd4bf]'
-              : 'border-slate-200 bg-slate-100 text-slate-600 hover:text-teal-700'
+              ? 'border-white/10 bg-white/[0.05] text-white/70 hover:text-white hover:border-white/25'
+              : 'border-stone-200 bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200'
           }`}
           aria-label="Close modal"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {/* Modal Category Badge */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#0f766e]/25 text-[#2dd4bf] border border-[#0f766e]/50">
+          <span
+            className={`px-3.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-semibold border ${
+              isDark
+                ? 'bg-white/[0.08] text-[#ffcd7f] border-white/10'
+                : 'bg-amber-100 text-amber-900 border-amber-300'
+            }`}
+          >
             {project.categoryLabel[lang]}
           </span>
-          <span className="text-xs font-mono text-[#94A3A3]">
+          <span className={`text-[11px] font-mono ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
             // CASE STUDY & ARCHITECTURE
           </span>
         </div>
 
         {/* Project Title */}
-        <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+        <h3
+          className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight mb-2 ${
+            isDark ? 'text-white' : 'text-stone-900'
+          }`}
+        >
           {project.title}
         </h3>
 
         {/* Tagline */}
-        <p className="text-sm font-mono text-[#2dd4bf] mb-6">
+        <p className={`text-sm font-sans mb-6 font-medium ${isDark ? 'text-[#2dd4bf]' : 'text-teal-700'}`}>
           {project.tagline[lang]}
         </p>
 
         {/* Metrics Grid */}
-        <div className="grid grid-cols-3 gap-3 mb-6 p-4 rounded-xl bg-[#0a0e10]/60 border border-[#0f766e]/30">
+        <div
+          className={`grid grid-cols-3 gap-3 mb-6 p-4 rounded-[1.4rem] border ${
+            isDark ? 'bg-black/40 border-white/8' : 'bg-stone-50 border-stone-200'
+          }`}
+        >
           {project.metrics.map((m, idx) => (
             <div key={idx} className="text-center">
-              <div className="text-lg sm:text-xl font-bold font-mono text-[#2dd4bf]">
+              <div
+                className={`text-lg sm:text-2xl font-serif font-bold ${
+                  isDark ? 'text-[#ffcd7f]' : 'text-amber-700'
+                }`}
+              >
                 {m.value}
               </div>
-              <div className="text-[11px] font-mono text-[#94A3A3] mt-0.5">
+              <div className={`text-[11px] font-mono mt-0.5 ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
                 {m.label[lang]}
               </div>
             </div>
@@ -95,22 +115,30 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* Description */}
         <div className="mb-6 space-y-2">
-          <h4 className="text-xs font-mono text-[#94A3A3] uppercase tracking-wider">
+          <h4 className={`text-xs font-mono uppercase tracking-wider ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
             {lang === 'vi' ? 'Tổng quan giải pháp' : 'Solution Overview'}
           </h4>
-          <p className="text-sm leading-relaxed text-[#94A3A3]">
+          <p className={`text-sm leading-relaxed font-sans ${isDark ? 'text-white/75' : 'text-stone-700'}`}>
             {project.description[lang]}
           </p>
         </div>
 
         {/* System Architecture */}
         {project.architecture && (
-          <div className="mb-6 p-4 rounded-xl border border-[#0f766e]/40 bg-[#0f766e]/10 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#2dd4bf] font-semibold">
-              <Server className="w-4 h-4 text-[#2dd4bf]" />
+          <div
+            className={`mb-6 p-5 rounded-[1.4rem] border space-y-2 ${
+              isDark ? 'border-white/10 bg-white/[0.03]' : 'border-stone-200 bg-stone-50/80'
+            }`}
+          >
+            <div
+              className={`flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider ${
+                isDark ? 'text-[#ffcd7f]' : 'text-amber-800'
+              }`}
+            >
+              <Server className="w-4 h-4" />
               <span>{lang === 'vi' ? 'Kiến trúc hệ thống (System Architecture)' : 'System Architecture'}</span>
             </div>
-            <p className="text-xs sm:text-sm font-mono leading-relaxed text-[#F5F7F7]">
+            <p className={`text-xs sm:text-sm font-mono leading-relaxed ${isDark ? 'text-white/90' : 'text-stone-800'}`}>
               {project.architecture[lang]}
             </p>
           </div>
@@ -118,13 +146,20 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* Key Engineering Highlights */}
         <div className="mb-6 space-y-2">
-          <h4 className="text-xs font-mono text-[#94A3A3] uppercase tracking-wider">
+          <h4 className={`text-xs font-mono uppercase tracking-wider ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
             {lang === 'vi' ? 'Điểm nhấn kỹ thuật cốt lõi' : 'Key Engineering Highlights'}
           </h4>
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {project.highlights[lang].map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#94A3A3]">
-                <CheckCircle2 className="w-4 h-4 text-[#2dd4bf] shrink-0 mt-0.5" />
+              <li
+                key={idx}
+                className={`flex items-start gap-2.5 text-xs sm:text-sm font-sans ${
+                  isDark ? 'text-white/80' : 'text-stone-700'
+                }`}
+              >
+                <CheckCircle2
+                  className={`w-4 h-4 shrink-0 mt-0.5 ${isDark ? 'text-[#2dd4bf]' : 'text-teal-700'}`}
+                />
                 <span>{item}</span>
               </li>
             ))}
@@ -133,14 +168,18 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* Tech Stack Pills */}
         <div className="mb-8 space-y-2">
-          <h4 className="text-xs font-mono text-[#94A3A3] uppercase tracking-wider">
+          <h4 className={`text-xs font-mono uppercase tracking-wider ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
             {lang === 'vi' ? 'Công nghệ áp dụng' : 'Technologies Used'}
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#0f766e]/20 text-[#2dd4bf] border border-[#0f766e]/40"
+                className={`px-3 py-1 rounded-full text-xs font-mono border ${
+                  isDark
+                    ? 'bg-white/[0.04] text-white/80 border-white/10'
+                    : 'bg-stone-100 text-stone-800 border-stone-200'
+                }`}
               >
                 {tag}
               </span>
@@ -149,7 +188,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         </div>
 
         {/* Action Links */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#0f766e]/30">
+        <div className={`flex items-center justify-between pt-5 border-t ${isDark ? 'border-white/8' : 'border-stone-200'}`}>
           <div className="flex items-center gap-3">
             {project.liveUrl && (
               <a
@@ -157,10 +196,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 id="modal-live-link"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2dd4bf] text-[#0a0e10] font-mono text-xs font-bold hover:bg-[#14e8b8] shadow-[0_0_15px_rgba(45,212,191,0.3)] transition-all"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-[linear-gradient(180deg,#1c2428,#0f1619)] text-white font-mono text-xs uppercase tracking-wider hover:border-[#f0c06b]/60 transition-all shadow-sm"
               >
                 <span>{lang === 'vi' ? 'Xem Live Demo' : 'View Live Demo'}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#ffcd7f]" />
               </a>
             )}
             {project.githubUrl && (
@@ -169,16 +208,22 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 id="modal-github-link"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#0f766e]/60 bg-[#0a0e10] text-[#F5F7F7] font-mono text-xs hover:border-[#2dd4bf] hover:text-[#2dd4bf] transition-all"
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full border font-mono text-xs uppercase tracking-wider transition-all ${
+                  isDark
+                    ? 'border-white/10 bg-white/[0.04] text-white hover:border-white/25'
+                    : 'border-stone-300 bg-stone-50 text-stone-800 hover:bg-stone-100'
+                }`}
               >
-                <Github className="w-3.5 h-3.5" />
+                <Github className={`w-3.5 h-3.5 ${isDark ? 'text-[#2dd4bf]' : 'text-teal-700'}`} />
                 <span>{lang === 'vi' ? 'Xem Mã Nguồn' : 'Source Code'}</span>
               </a>
             )}
           </div>
           <button
             onClick={onClose}
-            className="text-xs font-mono text-[#94A3A3] hover:text-[#F5F7F7] cursor-pointer"
+            className={`text-xs font-mono cursor-pointer transition-colors ${
+              isDark ? 'text-white/50 hover:text-white' : 'text-stone-500 hover:text-stone-900'
+            }`}
           >
             {lang === 'vi' ? 'Đóng cửa sổ' : 'Close'}
           </button>

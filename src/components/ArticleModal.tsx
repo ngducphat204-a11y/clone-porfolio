@@ -22,43 +22,46 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
   return (
     <div
       id="article-detail-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-xl overflow-y-auto ${
+        isDark ? 'bg-black/85' : 'bg-stone-900/60'
+      }`}
       onClick={onClose}
     >
       <div
         id="article-modal-card"
-        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border p-6 sm:p-8 transition-all my-auto shadow-2xl ${
+        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[2.2rem] border p-6 sm:p-9 transition-all my-auto shadow-2xl ${
           isDark
-            ? 'bg-[#0d1315] border-[#0f766e]/60 text-[#F5F7F7] shadow-[0_0_40px_rgba(15,118,110,0.3)]'
-            : 'bg-white border-slate-200 text-slate-900 shadow-xl'
+            ? 'border-white/12 bg-[linear-gradient(180deg,rgba(18,28,32,0.95),rgba(10,16,19,0.98))] shadow-[0_24px_80px_rgba(0,0,0,0.6)] text-white'
+            : 'border-stone-200 bg-white text-stone-900'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           id="close-article-modal"
           onClick={onClose}
-          className={`absolute top-5 right-5 p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+          className={`absolute top-6 right-6 p-2.5 rounded-full border transition-all cursor-pointer ${
             isDark
-              ? 'border-[#0f766e]/40 bg-[#0a0e10] text-[#94A3A3] hover:text-[#2dd4bf] hover:border-[#2dd4bf]'
-              : 'border-slate-200 bg-slate-100 text-slate-600 hover:text-teal-700'
+              ? 'border-white/10 bg-white/[0.05] text-white/70 hover:text-white hover:border-white/25'
+              : 'border-stone-200 bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200'
           }`}
+          aria-label="Close modal"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-4 text-xs font-mono text-[#94A3A3]">
-          <span className="flex items-center gap-1 text-[#2dd4bf]">
+        <div className={`flex items-center gap-3 mb-4 text-xs font-mono ${isDark ? 'text-white/50' : 'text-stone-500'}`}>
+          <span className={`flex items-center gap-1 font-semibold ${isDark ? 'text-[#ffcd7f]' : 'text-amber-700'}`}>
             <Calendar className="w-3.5 h-3.5" />
             {article.date}
           </span>
           <span>•</span>
-          <span className="flex items-center gap-1">
+          <span className={`flex items-center gap-1 font-semibold ${isDark ? 'text-[#2dd4bf]' : 'text-teal-700'}`}>
             <Clock className="w-3.5 h-3.5" />
             {article.readTime}
           </span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
+        <h3 className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight mb-4 ${isDark ? 'text-white' : 'text-stone-900'}`}>
           {article.title[lang]}
         </h3>
 
@@ -66,28 +69,38 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           {article.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#0f766e]/20 text-[#2dd4bf] border border-[#0f766e]/40"
+              className={`px-3 py-1 rounded-full text-xs font-mono border ${
+                isDark
+                  ? 'bg-white/[0.04] text-[#2dd4bf] border-teal-400/30'
+                  : 'bg-teal-50 text-teal-800 border-teal-200 font-medium'
+              }`}
             >
               #{tag}
             </span>
           ))}
         </div>
 
-        <div className="prose prose-invert max-w-none space-y-4 text-sm sm:text-base leading-relaxed text-[#94A3A3]">
-          <p className="font-medium text-[#F5F7F7] italic border-l-2 border-[#2dd4bf] pl-4 py-1">
+        <div className={`space-y-4 text-sm sm:text-base leading-relaxed font-sans ${isDark ? 'text-white/75' : 'text-stone-700'}`}>
+          <p
+            className={`font-serif italic border-l-2 pl-4 py-1 text-base sm:text-lg ${
+              isDark ? 'text-white border-[#f0c06b]' : 'text-stone-900 border-amber-500'
+            }`}
+          >
             {article.summary[lang]}
           </p>
 
           <p>{article.contentSnippet[lang]}</p>
 
-          <div className="p-4 rounded-xl bg-[#0a0e10] border border-[#0f766e]/30 font-mono text-xs text-[#2dd4bf] space-y-2">
-            <div>// Production Architecture Key Principle</div>
-            <div className="text-[#94A3A3]">
-              1. Asynchronous non-blocking message broker via Kafka / Redis Streams.
-              <br />
-              2. Strict transactional idempotency and database row-level locking.
-              <br />
-              3. Automated circuit breakers with graceful fallback states.
+          <div
+            className={`p-5 rounded-[1.4rem] border font-mono text-xs space-y-2.5 ${
+              isDark ? 'bg-black/50 border-white/10 text-white/90' : 'bg-stone-900 border-stone-800 text-stone-100 shadow-md'
+            }`}
+          >
+            <div className="text-[#ffcd7f] font-semibold">// Production Architecture Key Principle</div>
+            <div className="text-white/80 space-y-1">
+              <div>1. Asynchronous non-blocking message broker via Kafka / Redis Streams.</div>
+              <div>2. Strict transactional idempotency and database row-level locking.</div>
+              <div>3. Automated circuit breakers with graceful fallback states.</div>
             </div>
           </div>
 
@@ -98,10 +111,10 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           </p>
         </div>
 
-        <div className="mt-8 pt-4 border-t border-[#0f766e]/30 flex justify-end">
+        <div className={`mt-8 pt-5 border-t flex justify-end ${isDark ? 'border-white/8' : 'border-stone-200'}`}>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#2dd4bf] text-[#0a0e10] font-mono text-xs font-bold hover:bg-[#14e8b8] cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-[linear-gradient(180deg,#1c2428,#0f1619)] text-white font-mono text-xs uppercase tracking-wider hover:border-[#f0c06b]/60 transition-all cursor-pointer shadow-md"
           >
             {lang === 'vi' ? 'Đóng bài viết' : 'Close Article'}
           </button>

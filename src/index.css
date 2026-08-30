@@ -3,12 +3,72 @@
 @layer base {
   :root {
     --font-sans: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-mono: 'JetBrains Mono', monospace;
+    color-scheme: dark light;
   }
 
-  body {
+  /* Dark Mode Body Background */
+  html.dark body {
     font-family: var(--font-sans);
     overflow-x: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 154, 90, 0.22), transparent 26%),
+      radial-gradient(circle at 20% 14%, rgba(61, 145, 142, 0.16), transparent 22%),
+      radial-gradient(circle at 85% 35%, rgba(240, 192, 107, 0.08), transparent 25%),
+      linear-gradient(180deg, #110e14 0%, #0d1417 38%, #080c0e 72%, #050709 100%);
+    background-attachment: fixed;
+    color: #f5f7f7;
+    min-height: 100vh;
+  }
+
+  /* Light Mode Body Background - Warm Alabaster Dawn Canvas */
+  html.light body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 30%),
+      radial-gradient(circle at 18% 12%, rgba(20, 184, 166, 0.09), transparent 24%),
+      radial-gradient(circle at 85% 30%, rgba(249, 115, 22, 0.07), transparent 26%),
+      linear-gradient(180deg, #fdfcf9 0%, #f7f4ed 35%, #f2eee5 70%, #ece6da 100%);
+    background-attachment: fixed;
+    color: #1c1917;
+    min-height: 100vh;
+  }
+
+  /* Background Grid Overlay */
+  html.dark body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 104px 104px;
+    opacity: 0.22;
+    -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    z-index: 0;
+  }
+
+  html.light body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 25, 23, 0.035) 1px, transparent 1px);
+    background-size: 104px 104px;
+    opacity: 0.25;
+    -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    z-index: 0;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
   }
 
   code, pre, .font-mono {
@@ -17,51 +77,92 @@
 }
 
 /* Custom smooth scrollbar */
-::-webkit-scrollbar {
+html.dark ::-webkit-scrollbar {
   width: 8px;
 }
-
-::-webkit-scrollbar-track {
-  background: #0a0e10;
+html.dark ::-webkit-scrollbar-track {
+  background: #090c0e;
 }
-
-::-webkit-scrollbar-thumb {
-  background: #162529;
+html.dark ::-webkit-scrollbar-thumb {
+  background: #192529;
   border-radius: 4px;
-  border: 1px solid #0f766e33;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #2a3d43;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #0f766e;
+html.light ::-webkit-scrollbar {
+  width: 8px;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #f5f2eb;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #d6cfc4;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #b8ad9e;
 }
 
-/* Soft glow animation */
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
+/* Amber lantern blink */
+@keyframes blink {
   50% {
-    opacity: 1;
-    transform: scale(1.05);
+    opacity: 0;
   }
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 4s ease-in-out infinite;
+.animate-cursor-blink {
+  animation: blink 1s steps(2, end) infinite;
 }
 
-/* Glassmorphism for dark tech elegant */
-.glass-panel-dark {
-  background: rgba(13, 19, 21, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(15, 118, 110, 0.2);
+/* Nocturnal Panels & Cards - Dynamic theme aware */
+.dark .nocturnal-panel {
+  background: linear-gradient(180deg, rgba(20, 36, 38, 0.88), rgba(12, 21, 24, 0.78)),
+              linear-gradient(135deg, rgba(255, 185, 102, 0.08), transparent 38%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 26px 80px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
-.glass-panel-light {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(15, 118, 110, 0.15);
+.light .nocturnal-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 245, 240, 0.9)),
+              linear-gradient(135deg, rgba(245, 158, 11, 0.05), transparent 38%);
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 50px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.dark .nocturnal-card {
+  background: linear-gradient(180deg, rgba(19, 29, 32, 0.75), rgba(11, 17, 20, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 48px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light .nocturnal-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 248, 244, 0.9));
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 36px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .nocturnal-card:hover {
+  border-color: rgba(240, 192, 107, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 25px rgba(240, 192, 107, 0.12);
+  transform: translateY(-3px);
+}
+
+.light .nocturnal-card:hover {
+  border-color: rgba(217, 119, 6, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 48px rgba(217, 119, 6, 0.08);
+  transform: translateY(-3px);
 }

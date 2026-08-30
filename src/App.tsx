@@ -27,18 +27,18 @@ export default function App() {
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
-      document.body.style.backgroundColor = '#0a0e10';
-      document.body.style.color = '#F5F7F7';
+      document.body.style.backgroundColor = '#080c0e';
+      document.body.style.color = '#f5f7f7';
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
-      document.body.style.backgroundColor = '#f8fafc';
-      document.body.style.color = '#0f172a';
+      document.body.style.backgroundColor = '#faf8f5';
+      document.body.style.color = '#1c1917';
     }
   }, [theme]);
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0a0e10] text-[#F5F7F7]' : 'bg-[#f8fafc] text-slate-900'}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'text-[#f5f7f7]' : 'text-stone-900'}`}>
       {/* Header Fixed Navbar */}
       <Header
         lang={lang}
